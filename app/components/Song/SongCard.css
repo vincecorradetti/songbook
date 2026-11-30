@@ -2,11 +2,6 @@
   box-shadow: var(--shadow-default);
   background-color: white;
 
-  a {
-    display: flex;
-    flex-direction: column;
-  }
-
   img.album-cover {
     width: 100%;
     border: 10px solid white;
@@ -33,11 +28,9 @@
 }
 
 .song-card--compact {
-  a {
-    display: flex;
-    align-items: center;
-    gap: var(--spacer-3);
-  }
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-3);
 
   img {
     width: 60px;

@@ -46,13 +46,19 @@
   }
 
   ol.results li {
-    display: flex;
-    align-items: center;
     padding-block: var(--spacer-2);
     border-bottom: 1px solid rgb(231, 231, 231);
 
     &:nth-last-of-type(-n + 3) {
       border-bottom: 0;
+    }
+
+    button {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: none;
+      cursor: pointer;
     }
   }
 

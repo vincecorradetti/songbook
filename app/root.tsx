@@ -1,4 +1,6 @@
 import "./app.css";
+import { Provider } from "react-redux";
+import { store } from "./store";
 import {
   isRouteErrorResponse,
   Links,
@@ -53,12 +55,14 @@ const queryClient = new QueryClient();
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <main>
-        <Navigation />
-        <Outlet />
-      </main>
-    </QueryClientProvider>
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>
+        <main>
+          <Navigation />
+          <Outlet />
+        </main>
+      </QueryClientProvider>
+    </Provider>
   );
 }
 
