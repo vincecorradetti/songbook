@@ -1,0 +1,56 @@
+.song-card--default {
+  box-shadow: var(--shadow-default);
+  background-color: white;
+
+  a {
+    display: flex;
+    flex-direction: column;
+  }
+
+  img.album-cover {
+    width: 100%;
+    border: 10px solid white;
+    border-bottom: 0;
+  }
+
+  .metadata {
+    display: flex;
+    align-items: center;
+    gap: var(--spacer-3);
+    padding: var(--spacer-4);
+    background-color: white;
+
+    img.avatar {
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .artist-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+  }
+}
+
+.song-card--compact {
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--spacer-3);
+  }
+
+  img {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+  }
+
+  .track-name {
+    font-size: 1rem;
+    margin-bottom: var(--spacer-1);
+  }
+
+  .artist-name {
+    font-size: 0.875rem;
+  }
+}

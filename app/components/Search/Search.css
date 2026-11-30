@@ -1,9 +1,19 @@
 .search {
   margin-inline: auto;
 
+  form {
+    display: grid;
+  }
+
   input {
-    margin-block: var(--spacer-4) var(--spacer-8);
-    padding: 0.5rem;
-    color: var(--clr-brown);
+    --_border-width: 3px;
+
+    padding: 0.75rem;
+    font-size: 1rem;
+    color: var(--clr-black);
+    background-color: var(--clr-brown-300);
+    border: var(--_border-width) solid var(--clr-black);
+    border-bottom: calc(var(--_border-width) + 2px) solid var(--clr-black);
+    border-radius: 6px;
   }
 }

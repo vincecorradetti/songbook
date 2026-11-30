@@ -1,5 +1,5 @@
 import type { Route } from "./+types/home";
-import { Scrapbook as ScrapbookComponent } from "~/components/Scrapbook/Scrapbook";
+import { Home as HomeComponent } from "~/components/Home/Home";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -9,5 +9,5 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Scrapbook() {
-  return <ScrapbookComponent />;
+  return <HomeComponent />;
 }

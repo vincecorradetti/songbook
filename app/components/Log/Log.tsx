@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router";
-import { Search } from "../Search/Search";
-import { SongGrid } from "../SongGrid/SongGrid";
 import useSongQuery from "~/hooks/useSongQuery";
+import Search from "../Search/Search";
+import SongCard from "../Song/SongCard";
 import "./Log.css";
 
 type Search = {
@@ -12,23 +12,49 @@ type Search = {
 export function Log() {
   const [searchParams] = useSearchParams();
   const searchTerm = searchParams.get("q");
+  const searchResultsLimit = 26;
 
-  /* Hooks can only be called at the top level of a component or
-   * another hook, so we can't call `useSongQuery` inside
-   * `handleChange()`. Instead, `handleChange` just updates state.
-   * That state change re-renders the component, and on that render
-   * `useSongQuery` runs with the new search term. React Query then
-   * fetches if it has no fresh cached data for that term.
-   */
-  const { data, isSuccess } = useSongQuery(searchTerm);
+  // Hooks can only be called at the top level of a component or another hook
+  const songs = useSongQuery(searchTerm, searchResultsLimit);
   return (
     <>
       <hgroup>
-        <h1>{`Hey, {user}`}</h1>
+        <h1 id="log-title">{`Hey, {user}`}</h1>
         <p>Let's log your song for today</p>
       </hgroup>
-      <Search />
-      <SongGrid data={data} isSuccess={isSuccess} />
+
+      <section className="itunes-app" aria-label="Search for iTunes songs">
+        <aside>
+          <Search />
+        </aside>
+
+        <section className="results-section" aria-labelledby="search-results-title">
+          <h3 id="search-results-title">Top results for {searchTerm}</h3>
+
+          <ol className="results">
+            {songs &&
+              songs.map(
+                ({
+                  trackId,
+                  trackName,
+                  artistName,
+                  artworkUrl60,
+                  trackViewUrl,
+                }) => (
+                  <li key={trackId}>
+                    <SongCard
+                      trackName={trackName}
+                      artistName={artistName}
+                      albumCover={artworkUrl60}
+                      trackViewUrl={trackViewUrl}
+                      type="compact"
+                    />
+                  </li>
+                ),
+              )}
+          </ol>
+        </section>
+      </section>
     </>
   );
 }

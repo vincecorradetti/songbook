@@ -1,10 +1,13 @@
 :root {
-  --clr-white: #fcfcfb;
-  --clr-black: #151515;
-  --clr-grey: #f0f0ef;
-  --clr-brown: #1a120f;
-  --clr-cream: #f0a888;
-  --clr-lime: #e7eb90;
+  --clr-black: #030301;
+  --clr-brown: #b7ad99;
+  --clr-brown-700: #776c55;
+  --clr-green: #00d9c0;
+  --clr-blue: #edfcfa;
+  --clr-ivory: #fffff3;
+  --clr-pink: #ff4365;
+  --clr-yellow: #fed000;
+  --shadow-default: rgba(149, 157, 165, 0.2) 0px 8px 24px;
   --ff-display: "Chango", sans-serif;
   --ff-text: "Nunito", sans-serif;
   --br-sm: 10px;
@@ -23,13 +26,14 @@
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   font-family: var(--ff-text);
   font-size: 1.25rem;
-  color: var(--clr-lime);
-  background-color: var(--clr-brown);
+  color: var(--clr-black);
+  background-color: var(--clr-ivory);
 }
 
 main {

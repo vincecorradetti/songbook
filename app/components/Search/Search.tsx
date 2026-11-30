@@ -1,7 +1,7 @@
 import { Form } from "react-router";
 import "./Search.css";
 
-export function Search() {
+export default function Search() {
   return (
     <>
       <search className="search">
@@ -9,7 +9,12 @@ export function Search() {
           <label htmlFor="song" className="sr-only">
             Search for a song
           </label>
-          <input type="search" id="song" name="q" />
+          <input
+            type="search"
+            id="song"
+            name="q"
+            placeholder="Search for songs"
+          />
         </Form>
       </search>
     </>

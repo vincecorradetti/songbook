@@ -1,0 +1,43 @@
+.page--home {
+  height: 100dvh;
+
+  main {
+    height: 100%;
+  }
+
+  .watermark {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  section {
+    max-width: 60ch;
+    margin-top: auto;
+
+    h1 {
+      font-size: 2.75rem;
+    }
+
+    p {
+      font-size: 1.5rem;
+    }
+
+    a.button--primary {
+      margin-top: var(--spacer-8);
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacer-8);
+    padding: 0;
+    list-style-type: none;
+    display: none;
+  }
+
+  .song-card {
+    width: 400px;
+  }
+}

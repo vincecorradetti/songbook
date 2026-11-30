@@ -1,0 +1,25 @@
+.button {
+  display: inline-block;
+  padding: 1rem 4rem;
+  font-weight: 700;
+  border-radius: var(--br-md);
+}
+
+.button--primary {
+  position: relative;
+  color: var(--clr-yellow);
+  background-color: var(--clr-black);
+  outline: 4px dashed var(--clr-yellow);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-35%, -35%) rotate(-35deg);
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background: center / contain no-repeat url("/smiley.webp");
+  }
+}

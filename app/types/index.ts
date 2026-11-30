@@ -29,7 +29,7 @@ export type Song = {
   artworkUrl30: string;
   artworkUrl60: string;
   artworkUrl100: string;
-  artworkUrl500?: string;
+  albumCover: string;
   releaseDate: string;
   primaryGenreName: string;
   country: string;

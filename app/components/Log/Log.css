@@ -1,6 +1,67 @@
 .page--log {
   hgroup {
-    justify-content: center;
-    text-align: center;
+    margin-bottom: calc(var(--spacer-4) * 3);
+  }
+
+  hgroup h1 {
+    font-size: 3rem;
+  }
+
+  hgroup p {
+    font-size: 1.5rem;
+  }
+
+  .itunes-app {
+    --_spacing: var(--spacer-4);
+    --_border-radius: 16px;
+
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: var(--_spacing);
+    min-height: 800px;
+    background-color: white;
+    border-radius: calc(var(--_border-radius) * 2);
+    box-shadow: var(--shadow-default);
+  }
+
+  .itunes-app aside {
+    padding: var(--_spacing);
+    background-color: var(--clr-blue);
+    border-radius: var(--_border-radius);
+  }
+
+  .itunes-app input {
+    --_clr-border: #eeeeee;
+
+    background-color: white;
+    border: 1px solid var(--_clr-border);
+    border-radius: calc(var(--_border-radius) / 2);
+  }
+
+  ol.results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--spacer-4);
+    list-style-type: none;
+  }
+
+  ol.results li {
+    display: flex;
+    align-items: center;
+    padding-block: var(--spacer-2);
+    border-bottom: 1px solid rgb(231, 231, 231);
+
+    &:nth-last-of-type(-n + 3) {
+      border-bottom: 0;
+    }
+  }
+
+  .results-section {
+    margin-left: var(--_spacing);
+
+    h3 {
+      font-family: var(--ff-text);
+      text-transform: capitalize;
+    }
   }
 }
